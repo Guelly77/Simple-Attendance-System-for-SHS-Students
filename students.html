@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="header">
+        <a href="#deault" class="logo">Logo</a>
+        <div class="header-right">
+            <a href="dashboard.html">Dashboard</a>
+            <a class="active" href="students.html">Students</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html" style="color: red">Logout</a>
+        </div>
+    </div>
+
+    <div class="punctuality-container">
+        <h2>STUDENTS</h2>
+        <div class="attendance-summary">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STUDENT ID</th>
+                        <th>NAME</th>
+                        <th>SECTION</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                    <tr>
+                        <td>2023301825</td>
+                        <td>Castro, Miguel Ervin</td>
+                        <td>STEM A</td>
+                        <td>
+                            <button class="edit-btn">EDIT</button>
+                            <button class="delete-btn">DELETE</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2021430407</td>
+                        <td>Gabucan, Andrei Paul</td>
+                        <td>ABM C</td>
+                        <td>
+                            <button class="edit-btn">EDIT</button>
+                            <button class="delete-btn">DELETE</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2032832323</td>
+                        <td>Sunga, Joshua Bryce E.</td>
+                        <td>HUMMS D</td>
+                        <td>
+                            <button class="edit-btn">EDIT</button>
+                            <button class="delete-btn">DELETE</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        <button class="add-btn">ADD STUDENT</button>
+        </div>
+    </div>
+
+    <script src="addStudents.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="header">
+        <a href="#deault" class="logo">Logo</a>
+        <div class="header-right">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a class="active" href="attendance.html">Attendance</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html" style="color: red">Logout</a>
+        </div>
+    </div>
+
+    <div class="punctuality-container">
+        <div class="attendance-header">
+            <div class="date-container">
+                <div class="date-label">Today's Date</div>
+                <div id="date" class="date-value"></div>
+            </div>
+            <h2 class="title">Record Attendance</h2>
+        </div>
+
+        
+        <div class="attendance-summary">
+
+            <table>
+                <tr>
+                    <th>STUDENT NAME</th>
+                    <th>PRESENT</th>
+                    <th>ABSENT</th>
+                    <th>LATE</th>
+                </tr>
+                <tr>
+                    <td>Castro, Miguel Ervin T.</td>
+                    <td><input type="radio" name="student1" value="present"></td>
+                    <td><input type="radio" name="student1" value="absent"></td>
+                    <td><input type="radio" name="student1" value="late"></td>
+                </tr>
+                <tr>
+                    <td>Sunga, Joshua Bryce</td>
+                    <td><input type="radio" name="student2" value="present"></td>
+                    <td><input type="radio" name="student2" value="absent"></td>
+                    <td><input type="radio" name="student2" value="late"></td>
+                </tr>
+                <tr>
+                    <td>Gabucan, Andrei Paul</td>
+                    <td><input type="radio" name="student3" value="present"></td>
+                    <td><input type="radio" name="student3" value="absent"></td>
+                    <td><input type="radio" name="student3" value="late"></td>
+                </tr>
+            </table>
+            <button class="add-btn">Save Attendance</button>
+        </div>
+    </div>
+    
+    <script src="attendance.js"></script>
+</body>
+</html>

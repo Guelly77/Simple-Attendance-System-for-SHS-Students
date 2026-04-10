@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="header">
+        <a href="#deault" class="logo">Logo</a>
+        <div class="header-right">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="students.html">Students</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html" style="color: red">Logout</a>
+        </div>
+    </div>
+
+    <div class="summary-container">
+        <h2>Today's Attendance Summary</h2>
+
+        <div class="attendance-summary">
+            <table>
+                <tr>
+                    <th>TOTAL STUDENTS</th>
+                    <th>PRESENT</th>
+                    <th>ABSENT</th>
+                    <th>LATE</th>
+                </tr>
+                <tr>
+                    <td id="totalStudents">30</td>
+                    <td id="presentCount" style="color:#2ecc71">20</td>
+                    <td id="absentCount" style="color:#e74c3c">10</td>
+                    <td id="lateCount" style="color:#f39c12">5</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="punctuality-container">
+        <h2>Punctuality</h2>
+
+        <div class="attendance-summary">
+            <table>
+                <tr>
+                    <th class="student-name">NAME</th>
+                    <th>STRAND</th>
+                    <th>SECTION</th>
+                    <th>PRESENT</th>
+                    <th>ABSENCE</th>
+                    <th>LATE</th>
+                </tr>
+                <tr>
+                    <td>Castro, Miguel Ervin T.</td>
+                    <td>STEM</td>
+                    <td>12-A</td>
+                    <td class="castro-present" style="color:#2ecc71">0</td>
+                    <td class="castro-absent" style="color:#e74c3c">0</td> 
+                    <td class="castro-late" style="color:#f39c12">0</td>
+                </tr>
+
+                <tr>
+                    <td>Gabucan, Andrei Paul</td>
+                    <td>ABM</td>
+                    <td>11-C</td>
+                    <td class="gabucan-present" style="color:#2ecc71">0</td>
+                    <td class="gabucan-absent" style="color:#e74c3c">0</td>
+                    <td class="gabucan-late" style="color:#f39c12">0</td>
+                </tr>
+
+                <tr>
+                    <td>Sunga, Joshua Bryce</td>
+                    <td>HUMSS</td>
+                    <td>12-D</td>
+                    <td class="sunga-present" style="color:#2ecc71">0</td>
+                    <td class="sunga-absent" style="color:#e74c3c">0</td>
+                    <td class="sunga-late" style="color:#f39c12">0</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
