@@ -33,4 +33,5 @@ document.querySelector(".add-btn").addEventListener("click", function () {
     localStorage.setItem("attendanceHistory", JSON.stringify(history));
 
     alert("Saved!");
+    window.location.href = "dashboard.html";
 });
