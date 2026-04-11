@@ -161,7 +161,7 @@ body {
 
 .add-btn:active{
     letter-spacing: 3px;
-    background-color: #2ecc71;
+    background-color: #4a90e2;
     color: hsl(0, 0%, 100%);
     box-shadow: #2ecc71;
     transform: translateY(10px);
