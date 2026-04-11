@@ -15,11 +15,17 @@ addBtn.addEventListener("click", function(){
         <td>${studentID}</td>
         <td>${name}</td>
         <td>${section}</td>
-        <td>EDIT</td>
+        <td>
+            <button class="edit-btn">EDIT</button>
+            <button class="delete-btn">DELETE</button>
+        </td>
     `;
-    
+
     table.appendChild(newRow);
-})
+
+    attachEdit(newRow);
+    attachDelete(newRow);
+});
 
 // for editing students information
 function attachEdit(row) {

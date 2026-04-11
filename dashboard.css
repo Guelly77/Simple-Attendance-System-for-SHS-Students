@@ -1,14 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-    flex-direction: column;
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
-    height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    background: 
+        linear-gradient(135deg, #e3f2fd 0%, #f5f7fa 50%, #e8f4fd 100%),
+        
+        radial-gradient(circle at 25% 25%, rgba(103, 178, 223, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(66, 165, 245, 0.08) 0%, transparent 50%),
+        
+        linear-gradient(90deg, transparent 49%, rgba(33, 150, 243, 0.03) 50%, rgba(33, 150, 243, 0.03) 51%, transparent 52%) 
+        repeat-x,
+        linear-gradient(rgba(33, 150, 243, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33, 150, 243, 0.03) 1px, transparent 1px);
+    
+    background-size: 100% 100%, 400px 400px, 50px 50px, 50px 50px, 50px 50px;
+    position: relative;
+    overflow-x: hidden;
 }
 
 .header{
@@ -109,7 +123,7 @@ body {
 
 
 .attendance-summary th{
-    background: #4caf50;
+    background: #4a90e2;
     color: white;
     padding: 12px;
 }
@@ -140,7 +154,7 @@ body {
 
 .add-btn:hover{
     letter-spacing: 3px;
-    background-color: #2ecc71;
+    background-color: #4a90e2;
     color: hsl(0, 0%, 100%);
     box-shadow: rgb(64, 146, 64);
 }
@@ -218,7 +232,7 @@ body {
     width: fit-content;
     min-width: 220px;
     font-family: Arial, sans-serif;
-    border-left: 5px solid #2ecc71;
+    border-left: 5px solid #4a90e2;
     margin-bottom: 20px;
 }
 
@@ -304,7 +318,7 @@ input[type="radio"]{
     padding: 12px;
     border-radius: 10px;
     border: none;
-    background-color: #2ecc71;
+    background-color: #4a90e2;
     color: white;
     font-size: 15px;
     cursor: pointer;
@@ -312,5 +326,5 @@ input[type="radio"]{
 }
 
 .update-btn:hover {
-    background-color: #27ae60;
+    background-color: #4a90e2;
 }
