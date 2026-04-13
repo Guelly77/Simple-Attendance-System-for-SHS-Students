@@ -1,62 +1,35 @@
-window.addEventListener("load", function () {
+// dashboard.js - Dynamic dashboard using data.js API
 
-    const history = JSON.parse(localStorage.getItem("attendanceHistory")) || [];
-    if (history.length === 0) return;
+const API = window.StudentDataAPI;
+const punctualityBody = document.getElementById('punctualityBody');
 
-    const latestDay = history[history.length - 1];
-
-    let present = 0;
-    let absent = 0;
-    let late = 0;
-
-    latestDay.data.forEach(student => {
-        if (student.status === "present") present++;
-        else if (student.status === "absent") absent++;
-        else if (student.status === "late") late++;
+function renderPunctuality(students, stats) {
+    punctualityBody.innerHTML = '';
+    students.forEach(student => {
+        const st = stats[student.id] || { present: 0, absent: 0, late: 0 };
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.strand || 'N/A'}</td>
+            <td>${student.section}</td>
+            <td style="color:#2ecc71; font-weight: bold;">${st.present}</td>
+            <td style="color:#e74c3c; font-weight: bold;">${st.absent}</td>
+            <td style="color:#f39c12; font-weight: bold;">${st.late}</td>
+        `;
+        punctualityBody.appendChild(row);
     });
+}
 
-    document.getElementById("totalStudents").textContent = latestDay.data.length;
-    document.getElementById("presentCount").textContent = present;
-    document.getElementById("absentCount").textContent = absent;
-    document.getElementById("lateCount").textContent = late;
-
-    // SAFE STATS INIT (prevents undefined errors)
-    let stats = {
-        Castro: { present: 0, absent: 0, late: 0 },
-        Sunga: { present: 0, absent: 0, late: 0 },
-        Gabucan: { present: 0, absent: 0, late: 0 }
-    };
-
-    history.forEach(day => {
-        day.data.forEach(student => {
-
-            const name = student.name?.trim();
-
-            // IMPORTANT: prevent crash if name mismatch
-            if (!stats[name]) return;
-
-            if (student.status === "present") {
-                stats[name].present++;
-            } 
-            else if (student.status === "absent") {
-                stats[name].absent++;
-            } 
-            else if (student.status === "late") {
-                stats[name].late++;
-            }
-        });
-    });
-
-    // UPDATE TABLE SAFELY
-    document.querySelector(".castro-present").textContent = stats.Castro.present;
-    document.querySelector(".castro-absent").textContent = stats.Castro.absent;
-    document.querySelector(".castro-late").textContent = stats.Castro.late;
-
-    document.querySelector(".sunga-present").textContent = stats.Sunga.present;
-    document.querySelector(".sunga-absent").textContent = stats.Sunga.absent;
-    document.querySelector(".sunga-late").textContent = stats.Sunga.late;
-
-    document.querySelector(".gabucan-present").textContent = stats.Gabucan.present;
-    document.querySelector(".gabucan-absent").textContent = stats.Gabucan.absent;
-    document.querySelector(".gabucan-late").textContent = stats.Gabucan.late;
+window.addEventListener('load', function () {
+    // Today's summary
+    const summary = API.getLatestAttendanceSummary();
+    document.getElementById('totalStudents').textContent = summary.total;
+    document.getElementById('presentCount').textContent = summary.present;
+    document.getElementById('absentCount').textContent = summary.absent;
+    document.getElementById('lateCount').textContent = summary.late;
+    
+    // Punctuality stats
+    const students = API.loadStudents();
+    const stats = API.getAttendanceStats();
+    renderPunctuality(students, stats);
 });

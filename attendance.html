@@ -31,35 +31,23 @@
         <div class="attendance-summary">
 
             <table>
-                <tr>
-                    <th>STUDENT NAME</th>
-                    <th>PRESENT</th>
-                    <th>ABSENT</th>
-                    <th>LATE</th>
-                </tr>
-                <tr>
-                    <td>Castro, Miguel Ervin T.</td>
-                    <td><input type="radio" name="student1" value="present"></td>
-                    <td><input type="radio" name="student1" value="absent"></td>
-                    <td><input type="radio" name="student1" value="late"></td>
-                </tr>
-                <tr>
-                    <td>Sunga, Joshua Bryce</td>
-                    <td><input type="radio" name="student2" value="present"></td>
-                    <td><input type="radio" name="student2" value="absent"></td>
-                    <td><input type="radio" name="student2" value="late"></td>
-                </tr>
-                <tr>
-                    <td>Gabucan, Andrei Paul</td>
-                    <td><input type="radio" name="student3" value="present"></td>
-                    <td><input type="radio" name="student3" value="absent"></td>
-                    <td><input type="radio" name="student3" value="late"></td>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>STUDENT NAME</th>
+                        <th>PRESENT</th>
+                        <th>ABSENT</th>
+                        <th>LATE</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                </tbody>
             </table>
             <button class="add-btn">Save Attendance</button>
         </div>
     </div>
     
+    <script src="data.js"></script>
     <script src="attendance.js"></script>
+
 </body>
 </html>
