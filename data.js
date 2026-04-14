@@ -8,7 +8,7 @@ const ATTENDANCE_KEY = 'attendanceHistory';
 const SEED_STUDENTS = [
     { id: '2023301825', name: 'Castro, Miguel Ervin', section: 'STEM A', strand: 'STEM' },
     { id: '2021430407', name: 'Gabucan, Andrei Paul', section: 'ABM C', strand: 'ABM' },
-    { id: '2032832323', name: 'Sunga, Joshua Bryce E.', section: 'HUMMS D', strand: 'HUMSS' }
+    { id: '2032832323', name: 'Sunga, Joshua Bryce E.', section: 'HUMSS D', strand: 'HUMSS' }
 ];
 
 function loadStudents() {
@@ -16,13 +16,29 @@ function loadStudents() {
     if (!students || !Array.isArray(students)) {
         students = [...SEED_STUDENTS];
         localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+    } else {
+        // Migrate missing strand
+        students = students.map(student => {
+            if (!student.strand) {
+                if (student.section.toUpperCase().includes('STEM')) student.strand = 'STEM';
+                else if (student.section.toUpperCase().includes('ABM')) student.strand = 'ABM';
+                else if (student.section.toUpperCase().includes('HUMSS') || student.section.toUpperCase().includes('HUMMS')) student.strand = 'HUMSS';
+                else if (student.section.toUpperCase().includes('GAS')) student.strand = 'GAS';
+                else if (student.section.toUpperCase().includes('TVL')) student.strand = 'TVL';
+                else if (student.section.toUpperCase().includes('SPORT')) student.strand = 'Sports';
+                else if (student.section.toUpperCase().includes('ARTS')) student.strand = 'Arts & Design';
+                else student.strand = 'GAS'; // default
+            }
+            return student;
+        });
+        localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
     }
     return students;
 }
 
 function saveStudent(student) {
-    if (!student.id || !student.name || !student.section) {
-        throw new Error('Student ID, name, and section are required');
+    if (!student.id || !student.name || !student.section || !student.strand) {
+        throw new Error('Student ID, name, section, and strand are required');
     }
     if (student.id.trim() === '') {
         throw new Error('Student ID cannot be empty');
